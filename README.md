@@ -113,10 +113,7 @@ In theoretical derivations, links are frequently assumed massless. In the physic
 - **Rig C** (progressive 3-stage 1:2:3 cascade): $M_C = 194\text{ g}$ ($0.194\text{ kg}$) $\implies m_{\text{unit}} \approx 0.0323\text{ kg}$ per unit length link
 
 The unstretched resting length of the calibrated steel extension spring is:
-$$
-H_0 = 4.0\text{ cm} \quad (40\text{ mm})
-$$
-
+$$H_0 = 4.0\text{ cm} \quad (40\text{ mm})$$
 Because the distributed linkage mass acts at the mechanism centroid ($z_{\text{cm}} = L/2$), exactly half the structural weight acts as an equivalent baseline load at the bottom payload hook:
 
 $$
@@ -386,13 +383,13 @@ Measurements were conducted on the rigid gantry test stand across $m \in [0.0\te
 | **1.0** | 8.0 | 8.0 | 46.0 | 46.0 | **5.75** |
 
 ![Rig C Statistical Regression and Deadband Envelope](docs/images/desmos/plot_rig_c_regression.png)
-*Figure 12:* Empirical kinematic transmission and deadband corridor analysis for Rig C ($1:2:3$ progressive scale pantograph). Left: Linear regression of $L_{C,\min}$ versus $H_{1,\min}$ confirming empirical ratio $\overline{\lambda}_C = 5.77 \pm 0.09$ ($R^2 = 0.991$). Right: Coulomb friction corridor $(L_{C,\max} - L_{C,\min})$ and mechanical hard stop convergence at $H_1 = 8.0\text{ cm}, L_C = 46.0\text{ cm}$.
+*Figure 12:* Linear regression analysis of total stroke L_C and top-stage height H_1 versus suspended payload for Rig C (1:2:3 progressive scale pantograph) on the operational range (m <= 0.8 kg), showing experimental data points and convergence to the mechanical hard stop at 46.0 cm / 8.0 cm.
 
 ![Rig C 1:2:3 Progressive Scale Test Stand](docs/images/hardware/teststand_progressive_123.jpg)
 *Figure 13:* Physical prototype of Rig C ($1:2:3$ progressive scale pantograph) mounted to the vertical retort stand for out-of-plane deflection, deadband corridor, and stroke limit evaluation.
 
 #### Key Empirical Findings & Physical Phenomena
-1. **Kinematic Transmission Ratio:** The empirical mean transmission ratio is $\overline{\lambda}_C = \mathbf{5.77 \pm 0.09}$, matching the theoretical prediction of $6.00$ within a deviation of only **3.9%**. This confirms that non-uniform progressive scaling multiplies kinematic stroke with $40\%$ fewer joints than uniform architectures.
+1. **Kinematic Transmission Ratio:** The empirical mean transmission ratio is $\overline{\lambda}_C = \mathbf{5.77 \pm 0.09}$, matching the theoretical prediction of $6.00$ within a deviation of only **3.9%**. This confirms that non-uniform progressive scaling multiplies kinematic stroke with 40% fewer joints than uniform architectures.
 2. **Coulomb Stiction Deadband Corridor:** Across $m \in [0.0\text{ kg}, 0.8\text{ kg}]$, dry joint friction creates an empirical hysteresis corridor: $\Delta H_1 = H_{1,\max} - H_{1,\min}$ spans from $0.1\text{ cm}$ up to $0.8\text{ cm}$, while $\Delta L_C = L_{C,\max} - L_{C,\min}$ reaches up to $6.5\text{ cm}$ (notably at $m = 0.3\text{ kg}$). Within this envelope, Coulomb static friction balances the net restoring force, maintaining static equilibrium without motion.
 3. **Mechanical Hard Stop Limit:** At $H_1 = 8.0\text{ cm}$ and $L_C = 46.0\text{ cm}$, the linkage geometry reaches the physical mechanical limit of the 3D-printed link fillets. The upper deadband boundary ($H_{1,\max}, L_{C,\max}$) reaches this mechanical stop early starting from $m \ge 0.3\text{ kg}$, while increasing payload pulls the lower boundary until complete closure and full contact occurs across both boundaries at $m \ge 0.9\text{ kg}$ ($H_1 = 8.0\text{ cm}$, $L_C = 46.0\text{ cm}$ invariant).
 
