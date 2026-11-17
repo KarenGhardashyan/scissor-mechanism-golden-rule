@@ -16,10 +16,10 @@ signal pin_clicked(rig: PantographRig, pin_index: int, pin_pos: Vector3)
 @export var rig_color_theme: String = "blue"   # "blue", "green", "orange"
 @export var dark_theme: bool = false           # Theme toggle (Light Studio vs Dark Obsidian Cyberpunk)
 @export var physical_link_length: float = 0.06 # Base arm length: 6.0 cm
-@export var physical_resting_H: float = 0.075  # Base unloaded rhombus height: 7.5 cm
+@export var physical_resting_H: float = 0.040  # Spring unloaded resting height H_0: 4.0 cm (40 mm)
 @export var spring_k: float = 1000.0           # Spring stiffness in N/m [100 - 5000]
 @export var suspended_mass: float = 0.5        # Mass in kg [0.0 - 1.5]
-@export var link_mass_per_stage: float = 0.05  # Self-weight PLA per rhombus: 0.05 kg
+@export var link_mass_per_stage: float = 0.037  # Calibrated self-weight PLA per stage: Rig A (111g / 3 = 37g), Rig B (210g / 5 = 42g), Rig C (194g / 6 = 32.3g)
 @export var efficiency_eta: float = 1.0        # Mechanical efficiency η [0.50 - 1.00]
 @export var friction_mu: float = 0.20           # Coulomb joint pin friction coefficient μ [0.00 - 0.60]
 @export var gravity: float = 9.81              # m/s²
@@ -33,12 +33,12 @@ signal pin_clicked(rig: PantographRig, pin_index: int, pin_pos: Vector3)
 @export var natural_frequency_omega: float = 20.0 # Nominal frequency [4.0 - 75.0 rad/s]
 @export var stiction_enabled: bool = true        # Toggle static friction / stiction deadband
 
-var current_H: float = 0.075
+var current_H: float = 0.040
 var is_stuck: bool = false
 var stiction_deadband_H: float = 0.0
 var velocity_H: float = 0.0
 var acceleration_H: float = 0.0
-var target_H: float = 0.075
+var target_H: float = 0.040
 var current_W: float = 0.0
 var current_theta: float = 0.0
 var current_L: float = 0.0
@@ -97,6 +97,16 @@ func get_base_link_length() -> float:
 
 func get_base_resting_H() -> float:
 	return (physical_resting_H * 0.75) if is_scaled_123 else physical_resting_H
+
+
+func get_calibrated_link_mass() -> float:
+	if is_scaled_123:
+		return 0.194 / 6.0 # Rig C: 194 g total assembly
+	elif n_stages == 5:
+		return 0.210 / 5.0 # Rig B: 210 g total assembly
+	elif n_stages == 3:
+		return 0.111 / 3.0 # Rig A: 111 g total assembly
+	return link_mass_per_stage
 
 
 func _ready() -> void:
@@ -473,9 +483,10 @@ func _process(delta: float) -> void:
 func _update_physics_targets() -> void:
 	var effective_n: float = 6.0 if is_scaled_123 else float(n_stages)
 	var struct_weight_factor: float = 3.0 if is_scaled_123 else (float(n_stages) * 0.5)
+	var stage_mass: float = get_calibrated_link_mass() if link_mass_per_stage > 0.001 else 0.0
 
 	# Newton-Euler static equilibrium: Effective downward load P_eff
-	effective_load_P = suspended_mass * gravity + struct_weight_factor * link_mass_per_stage * gravity
+	effective_load_P = suspended_mass * gravity + struct_weight_factor * stage_mass * gravity
 	var eta_safe: float = clampf(efficiency_eta, 0.50, 1.00)
 	
 	# Principle of Virtual Work: deltaA_in * eta = deltaA_out => T * deltaH * eta = P_eff * deltaL
@@ -487,7 +498,7 @@ func _update_physics_targets() -> void:
 	var base_link_len: float = get_base_link_length()
 	var base_rest_h: float = get_base_resting_H()
 	var max_rhombus_h: float = base_link_len * 2.0 * 0.96
-	target_H = clampf(base_rest_h + spring_delta_H, 0.035, max_rhombus_h)
+	target_H = clampf(base_rest_h + spring_delta_H, 0.025, max_rhombus_h)
 
 	total_delta_L = effective_n * (target_H - base_rest_h)
 	transmission_ratio_lambda = effective_n
@@ -498,7 +509,8 @@ func _update_kinematics(delta: float) -> void:
 	var dt: float = clampf(delta, 0.0005, 0.033)
 
 	var effective_n: float = 6.0 if is_scaled_123 else float(n_stages)
-	var total_link_mass: float = (6.0 * link_mass_per_stage) if is_scaled_123 else (float(n_stages) * link_mass_per_stage)
+	var stage_mass: float = get_calibrated_link_mass() if link_mass_per_stage > 0.001 else 0.0
+	var total_link_mass: float = (6.0 * stage_mass) if is_scaled_123 else (float(n_stages) * stage_mass)
 
 	# Factor in the effective distributed mass of the scissors mechanism:
 	# m_effective = m_payload + (0.33 * total_link_mass * lambda)

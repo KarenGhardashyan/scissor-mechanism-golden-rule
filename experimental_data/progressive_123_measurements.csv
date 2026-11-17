@@ -1,0 +1,16 @@
+# Physical Experiment Data: Progressive Scissor Pantograph (1:2:3 Scale Cascade, Rig C) with Linear Steel Spring
+# Author: Karen Ghardashyan (A. Shahinyan Phys-Math Special School)
+# Date: 2025
+# Apparatus: 3D-Printed PLA Progressive Scissor Linkages (l_arm = 6 cm, 12 cm, 18 cm; M_rig = 194 g), Steel Tension Spring (H_0 = 40 mm)
+mass_kg,H1_min_cm,H1_max_cm,LC_min_cm,LC_max_cm,lambda_min
+0.0,6.0,6.6,35.0,35.5,5.83
+0.1,6.5,7.0,38.0,39.0,5.85
+0.2,6.9,7.7,38.7,40.5,5.61
+0.3,7.0,8.0,39.5,46.0,5.64
+0.4,7.3,8.2,42.0,46.0,5.75
+0.5,7.5,8.1,43.0,46.0,5.73
+0.6,7.5,8.0,44.3,46.0,5.91
+0.7,7.7,8.0,45.0,46.0,5.84
+0.8,7.9,8.0,45.5,46.0,5.76
+0.9,8.0,8.0,46.0,46.0,5.75
+1.0,8.0,8.0,46.0,46.0,5.75

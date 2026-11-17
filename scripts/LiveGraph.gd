@@ -17,9 +17,9 @@ signal rig_filter_changed(rig_index: int)
 @export var current_mass: float = 0.5
 @export var spring_k: float = 1000.0
 @export var efficiency_eta: float = 1.0
-@export var link_mass: float = 0.05
+@export var link_mass: float = 0.037
 @export var physical_link_length: float = 0.06 # 6.0 cm
-@export var physical_resting_H: float = 0.075  # 7.5 cm
+@export var physical_resting_H: float = 0.040  # Spring rest height H_0: 4.0 cm (40 mm)
 @export var gravity: float = 9.81
 @export var friction_mu: float = 0.20
 @export var stiction_enabled: bool = true
@@ -214,12 +214,13 @@ func set_active_rig_filter(val: int) -> void:
 
 ## Theoretical extension for uniform pantographs: L = n * H
 func compute_L_cm(m: float, n: int) -> float:
-	var p_eff: float = m * gravity + (float(n) * link_mass * gravity) * 0.5
+	var rig_m: float = 0.210 if n == 5 else (0.111 if n == 3 else float(n) * link_mass)
+	var p_eff: float = m * gravity + (rig_m * gravity) * 0.5
 	var eta_safe: float = clampf(efficiency_eta, 0.50, 1.00)
 	var tension: float = (float(n) * p_eff) / eta_safe
 	var delta_h: float = tension / spring_k
 	var max_h: float = physical_link_length * 2.0 * 0.96
-	var h: float = clampf(physical_resting_H + delta_h, 0.035, max_h)
+	var h: float = clampf(physical_resting_H + delta_h, 0.025, max_h)
 	return float(n) * h * 100.0
 
 
@@ -227,12 +228,12 @@ func compute_L_cm(m: float, n: int) -> float:
 func compute_L_c_cm(m: float) -> float:
 	var base_l: float = physical_link_length * 0.75
 	var base_h_rest: float = physical_resting_H * 0.75
-	var p_eff: float = m * gravity + (3.0 * link_mass * gravity)
+	var p_eff: float = m * gravity + (0.194 * 0.5 * gravity)
 	var eta_safe: float = clampf(efficiency_eta, 0.50, 1.00)
 	var tension: float = (6.0 * p_eff) / eta_safe
 	var delta_h: float = tension / spring_k
 	var max_h: float = base_l * 2.0 * 0.96
-	var h: float = clampf(base_h_rest + delta_h, 0.030, max_h)
+	var h: float = clampf(base_h_rest + delta_h, 0.020, max_h)
 	return 6.0 * h * 100.0
 
 

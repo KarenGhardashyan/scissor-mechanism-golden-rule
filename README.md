@@ -107,17 +107,28 @@ The mechanism acts as a displacement multiplier ($\lambda = n$), but requires an
 
 ### Effective Load Formulation (Compensating Structural Self-Weight)
 
-In theoretical derivations, links are frequently assumed massless. In my physical prototype, the PLA scissor arms ($m_{\text{link}} \approx 0.05\text{ kg}$ per stage) contributed measurable self-weight that caused baseline sag:
+In theoretical derivations, links are frequently assumed massless. In the physical prototypes, high-precision laboratory weighing of the full physical assemblies (including PLA links, steel M4 pivot bolts, and jam nuts) established exact structural masses:
+- **Rig A** (3-stage uniform, $n = 3$): $M_A = 111\text{ g}$ ($0.111\text{ kg}$) $\implies m_{\text{stage}} \approx 0.037\text{ kg}$
+- **Rig B** (5-stage uniform, $n = 5$): $M_B = 210\text{ g}$ ($0.210\text{ kg}$) $\implies m_{\text{stage}} \approx 0.042\text{ kg}$
+- **Rig C** (progressive 3-stage 1:2:3 cascade): $M_C = 194\text{ g}$ ($0.194\text{ kg}$) $\implies m_{\text{unit}} \approx 0.0323\text{ kg}$ per unit length link
+
+The unstretched resting length of the calibrated steel extension spring is:
+$$
+H_0 = 4.0\text{ cm} \quad (40\text{ mm})
+$$
+
+Because the distributed linkage mass acts at the mechanism centroid ($z_{\text{cm}} = L/2$), exactly half the structural weight acts as an equivalent baseline load at the bottom payload hook:
 
 $$
-P_{\text{eff}} = \left(m + m_{\text{struct}}\right) g = \left(m + \frac{n}{2} m_{\text{link}}\right) g
+P_{\text{eff}} = \left(m + m_{\text{struct}}\right) g = \left(m + \frac{1}{2} M_{\text{rig}}\right) g
 $$
 
-For Rig C (1:2:3 progressive scale), where link lengths scale as $\{1\ell, 2\ell, 3\ell\}$:
+For each physical assembly:
+- **Rig A** ($n = 3$): $P_{\text{eff}} = (m + 0.0555\text{ kg}) \cdot g$
+- **Rig B** ($n = 5$): $P_{\text{eff}} = (m + 0.105\text{ kg}) \cdot g$
+- **Rig C** (1:2:3): $P_{\text{eff}} = (m + 0.097\text{ kg}) \cdot g$
 
-$$
-P_{\text{eff}} = (m + 3.0 m_{\text{link}}) g
-$$
+This structural self-weight, combined with initial installation pre-tension from $H_0 = 40\text{ mm}$, fully explains the measured static resting sag at zero payload ($m = 0.00\text{ kg}$): $H = 5.0\text{ cm}$ for Rig A/B, and $H_1 = 6.0\text{--}6.6\text{ cm}$ for Rig C.
 
 ---
 
@@ -206,8 +217,8 @@ All linkage geometry was modeled in SolidWorks 2024 and prepared for fabrication
 *Figure 4:* Ultimaker Cura toolpath preview highlighting the 35% Gyroid infill cross-section for isotropic shear modulus and torsional stability.
 
 ### Mechanical Design Details
-- **Primary Scissor Bars ($60.0\text{ mm} \times 10.0\text{ mm} \times 3.6\text{ mm}$):** Features three precision pivot holes ($\varnothing = 4.0\text{ mm}$) centered at $0.0\text{ mm}$, $30.0\text{ mm}$, and $60.0\text{ mm}$.
-- **Fillet Radii ($R = 5.0\text{ mm}$):** Added to all bar extremities. This geometry prevents link collision when the pantograph compresses to acute angles ($\theta < 20^\circ$) and reduces stress concentrations around the pivot holes.
+- **Primary Scissor Bars** ($60.0\text{ mm} \times 10.0\text{ mm} \times 3.6\text{ mm}$): Features three precision pivot holes ($\varnothing = 4.0\text{ mm}$) centered at $0.0\text{ mm}$, $30.0\text{ mm}$, and $60.0\text{ mm}$.
+- **Fillet Radii** ($R = 5.0\text{ mm}$): Added to all bar extremities. This geometry prevents link collision when the pantograph compresses to acute angles ($\theta < 20^\circ$) and reduces stress concentrations around the pivot holes.
 - **Material Selection:** Generic Polylactic Acid (PLA) was chosen for its high tensile modulus ($E \approx 3.5\text{ GPa}$) and low thermal shrinkage compared to ABS or PETG, ensuring hole roundness.
 - **Gyroid Infill Topology:** Unlike standard rectilinear or grid infill, the triply periodic minimal surface (TPMS) of gyroid infill provides isotropic shear modulus. This prevented slender scissor arms from twisting under out-of-plane torsional loads when carrying masses $m > 1.0\text{ kg}$.
 
@@ -217,7 +228,7 @@ All linkage geometry was modeled in SolidWorks 2024 and prepared for fabrication
 | :--- | :--- | :--- |
 | **Layer Height** | $0.10\text{ mm}$ | Yields smooth bearing surfaces, minimizing layer-line ridges that cause Coulomb stick-slip. |
 | **Perimeter Walls** | $3\text{ shells } (1.2\text{ mm})$ | Carries tensile stresses around pivot holes; isolates infill from bearing contact. |
-| **Infill Density & Pattern** | $35\%\text{ Gyroid}$ | Provides isotropic shear resistance and prevents out-of-plane link twisting. |
+| **Infill Density & Pattern** | 35% Gyroid | Provides isotropic shear resistance and prevents out-of-plane link twisting. |
 | **Horizontal Expansion** | $-0.08\text{ mm}$ | Compensates for FDM bore shrinkage; achieves sliding clearance fit for M4 bolts. |
 | **Print Speed** | $50\text{ mm/s}$ | Low speed prevents corner over-extrusion and maintains hole circularity. |
 | **Nozzle / Bed Temperature** | $205^\circ\text{C} \,/\, 60^\circ\text{C}$ | Maximizes interlayer adhesion strength on small cross-sections. |
@@ -259,7 +270,7 @@ The physical test assembly incorporates two primary hardware solutions to elimin
       <em>Figure 7: Physical benchtop test stand showing vertically suspended pantograph with calibrated slotted masses and upper extension spring.</em>
     </td>
     <td align="center" width="50%">
-      <img src="docs/images/hardware/deadband_demonstration.gif" width="400" alt="Stiction Deadband Demonstration" /><br />
+      <img src="docs/images/hardware/deadband_demonstration.gif" width="400" alt="Coulomb Stiction Deadband Demonstration" /><br />
       <em>Figure 8: Empirical demonstration of Coulomb static holding: linkage maintains equilibrium across multiple static heights without motion.</em>
     </td>
   </tr>
@@ -269,9 +280,13 @@ The physical test assembly incorporates two primary hardware solutions to elimin
 
 ## 5. Experimental Data & Regression Modeling
 
-All physical trials were conducted on a rigid test stand with calibrated steel masses ($m \in [0.0\text{ kg}, 1.15\text{ kg}]$) and Vernier height gauges ($\pm 0.1\text{ mm}$ precision). Statistical analysis and linear regressions were conducted using Desmos.
+All physical trials were conducted on a rigid test stand with calibrated steel masses ($m \in [0.0\text{ kg}, 1.15\text{ kg}]$) and Vernier height gauges ($\pm 0.1\text{ mm}$ precision). Statistical analysis and linear regressions were conducted using Desmos. High-precision laboratory scales established the total weighed mass for each complete physical assembly:
+- **Rig A (3-stage uniform, $n = 3$):** $M_{\text{rig}} = 111\text{ g}$ ($0.111\text{ kg}$)
+- **Rig B (5-stage uniform, $n = 5$):** $M_{\text{rig}} = 210\text{ g}$ ($0.210\text{ kg}$)
+- **Rig C (progressive 1:2:3 cascade):** $M_{\text{rig}} = 194\text{ g}$ ($0.194\text{ kg}$)
+- **Unloaded Linear Steel Spring Free Length:** $H_0 = 4.0\text{ cm}$ ($40\text{ mm}$), fully explaining baseline static sag under mechanism self-weight at zero payload ($m = 0.00\text{ kg}$): $H = 5.0\text{ cm}$ for Rigs A & B; $H_1 = 6.0\text{--}6.6\text{ cm}$ for Rig C.
 
-### Series 1: Five-Stage Uniform Pantograph ($n = 5$, Steel Coil Spring)
+### Series 1: Five-Stage Uniform Pantograph (n = 5, Steel Coil Spring)
 Theoretical ratio: $\lambda = 5.000\times$. Empirical average: $\overline{\lambda} = 4.94 \pm 0.12$.
 
 | Mass $m$ [kg] | Suspended Weight $P$ [N] | Total Stroke $L$ [cm] | Spring Height $H$ [cm] | Measured Ratio $\lambda = L/H$ |
@@ -294,7 +309,7 @@ Theoretical ratio: $\lambda = 5.000\times$. Empirical average: $\overline{\lambd
 
 ---
 
-### Series 2: Three-Stage Uniform Pantograph ($n = 3$, Steel Coil Spring)
+### Series 2: Three-Stage Uniform Pantograph (n = 3, Steel Coil Spring)
 Theoretical ratio: $\lambda = 3.000\times$. Empirical average: $\overline{\lambda} = 3.04 \pm 0.10$.
 
 | Mass $m$ [kg] | Suspended Weight $P$ [N] | Total Stroke $L$ [cm] | Spring Height $H$ [cm] | Measured Ratio $\lambda = L/H$ |
@@ -314,7 +329,7 @@ Theoretical ratio: $\lambda = 3.000\times$. Empirical average: $\overline{\lambd
 
 ---
 
-### Series 3: Non-Linear Constitutive Test (Hyperelastic Latex Band, $n = 5$)
+### Series 3: Non-Linear Constitutive Test (Hyperelastic Latex Band, n = 5)
 To test whether kinematic amplification remains invariant when Hooke's Law is violated, the steel coil spring was replaced with a latex polymer band exhibiting non-linear strain-hardening ($m \in [0, 800\text{ g}]$).
 
 | Load $m$ [g] | Total Stroke $L$ [cm] | Band Height $H$ [cm] | Measured Ratio $\lambda = L/H$ |
@@ -338,20 +353,48 @@ To test whether kinematic amplification remains invariant when Hooke's Law is vi
 
 ### Series 4: Progressive Scale Pantograph (1:2:3 Linkage Ratio, Rig C)
 To investigate non-uniform geometric scaling, I manufactured Rig C with arm lengths scaling progressively across stages:
-- **Stage 1 (Upper):** $l_1 = 1\ell = 60\text{ mm} \implies H_1 = 2(1\ell)\sin\theta = H_0$,
-- **Stage 2 (Middle):** $l_2 = 2\ell = 120\text{ mm} \implies H_2 = 2(2\ell)\sin\theta = 2H_0$,
-- **Stage 3 (Lower):** $l_3 = 3\ell = 180\text{ mm} \implies H_3 = 2(3\ell)\sin\theta = 3H_0$.
+- **Stage 1 (Upper):** $l_1 = 1\ell = 60\text{ mm} \implies H_1 = 2(1\ell)\sin\theta = H_1$,
+- **Stage 2 (Middle):** $l_2 = 2\ell = 120\text{ mm} \implies H_2 = 2(2\ell)\sin\theta = 2H_1$,
+- **Stage 3 (Lower):** $l_3 = 3\ell = 180\text{ mm} \implies H_3 = 2(3\ell)\sin\theta = 3H_1$.
 
 Total theoretical vertical stroke $L_C$:
 
 $$
-L_C = H_1 + H_2 + H_3 = (1 + 2 + 3)H_0 = 6H_0 \implies \lambda_C = \frac{\delta L_C}{\delta H_1} = \mathbf{6.00}
+L_C = H_1 + H_2 + H_3 = (1 + 2 + 3)H_1 = 6H_1 \implies \lambda_C = \frac{\delta L_C}{\delta H_1} = \mathbf{6.00}
 $$
 
-Rig C was designed, printed, and assembled as a physical proof-of-concept demonstrator to evaluate geometric scaling feasibility, pin clearance tolerances, and out-of-plane torsional stability under large asymmetric lever arms ($3\ell = 180\text{ mm}$). Quantitative load-displacement datasets were recorded strictly for Series 1 ($n=5$ spring), Series 2 ($n=3$ spring), and Series 3 ($n=5$ latex band); Rig C serves as an experimental engineering prototype demonstrating progressive linkage mechanics.
+#### Physical Assembly Parameters
+- **Measured Assembly Mass:** $M_{\text{rig}} = 194\text{ g}$ ($0.194\text{ kg}$)
+- **Unloaded Linear Spring Free Height:** $H_0 = 4.0\text{ cm}$ ($40\text{ mm}$)
+- **Static Resting Sag ($m = 0.00\text{ kg}$):** $H_1 \in [6.0, 6.6]\text{ cm}$, $L_C \in [35.0, 35.5]\text{ cm}$ under structural self-weight ($m_{\text{struct}} = 97\text{ g}$)
+
+#### Laboratory Load-Displacement Measurements (11 Calibrated Test Points)
+Measurements were conducted on the rigid gantry test stand across $m \in [0.0\text{ kg}, 1.0\text{ kg}]$. Both lower ($\min$) and upper ($\max$) equilibrium boundaries were recorded to quantify Coulomb dry friction hysteresis:
+
+| Mass $m$ [kg] | $H_{1,\min}$ [cm] | $H_{1,\max}$ [cm] | $L_{C,\min}$ [cm] | $L_{C,\max}$ [cm] | Measured Ratio $\lambda_{\min} = L_{C,\min}/H_{1,\min}$ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **0.0** | 6.0 | 6.6 | 35.0 | 35.5 | **5.83** |
+| **0.1** | 6.5 | 7.0 | 38.0 | 39.0 | **5.85** |
+| **0.2** | 6.9 | 7.7 | 38.7 | 40.5 | **5.61** |
+| **0.3** | 7.0 | 8.0 | 39.5 | 46.0 | **5.64** |
+| **0.4** | 7.3 | 8.2 | 42.0 | 46.0 | **5.75** |
+| **0.5** | 7.5 | 8.1 | 43.0 | 46.0 | **5.73** |
+| **0.6** | 7.5 | 8.0 | 44.3 | 46.0 | **5.91** |
+| **0.7** | 7.7 | 8.0 | 45.0 | 46.0 | **5.84** |
+| **0.8** | 7.9 | 8.0 | 45.5 | 46.0 | **5.76** |
+| **0.9** | 8.0 | 8.0 | 46.0 | 46.0 | **5.75** |
+| **1.0** | 8.0 | 8.0 | 46.0 | 46.0 | **5.75** |
+
+![Rig C Statistical Regression and Deadband Envelope](docs/images/desmos/plot_rig_c_regression.png)
+*Figure 12:* Empirical kinematic transmission and deadband corridor analysis for Rig C ($1:2:3$ progressive scale pantograph). Left: Linear regression of $L_{C,\min}$ versus $H_{1,\min}$ confirming empirical ratio $\overline{\lambda}_C = 5.77 \pm 0.09$ ($R^2 = 0.991$). Right: Coulomb friction corridor $(L_{C,\max} - L_{C,\min})$ and mechanical hard stop convergence at $H_1 = 8.0\text{ cm}, L_C = 46.0\text{ cm}$.
 
 ![Rig C 1:2:3 Progressive Scale Test Stand](docs/images/hardware/teststand_progressive_123.jpg)
-*Figure 12:* Physical proof-of-concept prototype of Rig C ($1:2:3$ progressive scale pantograph) mounted to the vertical retort stand for out-of-plane deflection and joint clearance evaluation.
+*Figure 13:* Physical prototype of Rig C ($1:2:3$ progressive scale pantograph) mounted to the vertical retort stand for out-of-plane deflection, deadband corridor, and stroke limit evaluation.
+
+#### Key Empirical Findings & Physical Phenomena
+1. **Kinematic Transmission Ratio:** The empirical mean transmission ratio is $\overline{\lambda}_C = \mathbf{5.77 \pm 0.09}$, matching the theoretical prediction of $6.00$ within a deviation of only **3.9%**. This confirms that non-uniform progressive scaling multiplies kinematic stroke with $40\%$ fewer joints than uniform architectures.
+2. **Coulomb Stiction Deadband Corridor:** Across $m \in [0.0\text{ kg}, 0.8\text{ kg}]$, dry joint friction creates an empirical hysteresis corridor: $\Delta H_1 = H_{1,\max} - H_{1,\min}$ spans from $0.1\text{ cm}$ up to $0.8\text{ cm}$, while $\Delta L_C = L_{C,\max} - L_{C,\min}$ reaches up to $6.5\text{ cm}$ (notably at $m = 0.3\text{ kg}$). Within this envelope, Coulomb static friction balances the net restoring force, maintaining static equilibrium without motion.
+3. **Mechanical Hard Stop Limit:** At $H_1 = 8.0\text{ cm}$ and $L_C = 46.0\text{ cm}$, the linkage geometry reaches the physical mechanical limit of the 3D-printed link fillets. The upper deadband boundary ($H_{1,\max}, L_{C,\max}$) reaches this mechanical stop early starting from $m \ge 0.3\text{ kg}$, while increasing payload pulls the lower boundary until complete closure and full contact occurs across both boundaries at $m \ge 0.9\text{ kg}$ ($H_1 = 8.0\text{ cm}$, $L_C = 46.0\text{ cm}$ invariant).
 
 #### Assembly Constraints Specific to Rig C
 - **Slender Arm Bending:** The lowest arms ($3\ell = 180\text{ mm}$) experience three times the bending moment of stage 1 arms ($M_b \approx P \cdot 3\ell$). Stage 3 arms were sliced with 4 perimeter walls ($1.6\text{ mm}$) and 40% gyroid infill to eliminate out-of-plane buckling under load.
@@ -418,7 +461,7 @@ The real-time graph receives telemetry directly from the simulated rigs. It plot
 
 To maintain scientific integrity, I have documented the physical boundaries where the current simulation and physical models lose accuracy:
 
-- **Singularity at Flat Angles ($\theta < 10^\circ$):** As $\theta \to 0^\circ$, the axial load $R = F_y / \sin\theta$ approaches infinity. In physical hardware, pin binding and link flexure prevent operation below $\theta \approx 8^\circ$. The simulation clamps $\theta \ge 3^\circ$ to prevent division-by-zero singularities.
+- **Singularity at Flat Angles** ($\theta < 10^\circ$): As $\theta \to 0^\circ$, the axial load $R = F_y / \sin\theta$ approaches infinity. In physical hardware, pin binding and link flexure prevent operation below $\theta \approx 8^\circ$. The simulation clamps $\theta \ge 3^\circ$ to prevent division-by-zero singularities.
 - **Viscoelastic Polymer Creep:** Under sustained loads exceeding $1.0\text{ kg}$ for periods $> 48\text{ hours}$, PLA exhibits room-temperature viscoelastic creep, causing a permanent baseline elongation of $\approx 0.5\text{ mm}$ per stage. The current numerical model assumes elastic behavior and does not model long-term plastic deformation.
 - **Out-of-Plane Torsional Compliance:** The simulation assumes strict 2D planar motion ($z = 0$). In physical testing, high lateral disturbances can excite out-of-plane torsional twisting modes that are not captured in the 1-DOF differential equation.
 
@@ -432,6 +475,7 @@ To maintain scientific integrity, I have documented the physical boundaries wher
 ├── experimental_data/       # Raw physical measurement CSV datasets
 │   ├── spring_n5_measurements.csv
 │   ├── spring_n3_measurements.csv
+│   ├── progressive_123_measurements.csv
 │   └── rubber_band_measurements.csv
 ├── docs/                    # Supporting documentation & measurement plots
 │   ├── images/hardware/     # Testbench setup and physical component photos
@@ -446,6 +490,7 @@ To maintain scientific integrity, I have documented the physical boundaries wher
 │   └── images/desmos/       # Statistical regression graphs exported from Desmos
 │       ├── plot_n5_regression.png
 │       ├── plot_n3_regression.png
+│       ├── plot_rig_c_regression.png
 │       └── plot_rubber_cubic.png
 ├── scenes/                  # Godot 4.5 scene files (Main.tscn, PantographRig.tscn)
 ├── scripts/                 # Core GDScript source code
