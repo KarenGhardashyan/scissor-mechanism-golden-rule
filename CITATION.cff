@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, CAD models, or experimental dataset in your research, please cite it using the metadata below."
+title: "Sim-to-Real Verification of the Golden Rule of Mechanics: Multi-Stage Pantograph Kinematics, Coulomb Joint Dynamics, and 400 Hz Symplectic Simulation"
+type: software
+authors:
+  - family-names: Ghardashyan
+    given-names: Karen
+repository-code: "https://github.com/KarenGhardashyan/scissor-mechanism-golden-rule"
+url: "https://karenghardashyan.github.io/scissor-mechanism-golden-rule/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-30"
+keywords:
+  - scissor-mechanism
+  - pantograph
+  - golden-rule-of-mechanics
+  - coulomb-friction
+  - velocity-verlet
+  - sim-to-real
+  - godot-engine
+  - 3d-printing

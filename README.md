@@ -25,8 +25,12 @@
 >   - **Zoom:** Mouse Scroll Wheel, on-screen **`+` / `-`** top-bar buttons, **`E`** (zoom in) / **`Q`** (zoom out), or pinch-to-zoom on touchscreens.
 >   - **Reset Camera:** Press **`R`** or click **`RESET VIEW`** on the top bar.
 
-> [Side-by-Side Video: Physical Rig vs. Digital Twin (Coming Soon)]  
-> Demonstrating empirical bench oscillations against the 400 Hz numerical integrator.
+### 🎥 Sim-to-Real Verification: Physical Bench vs. 400 Hz Digital Twin
+
+<video src="docs/media/sim_to_real_preview.mp4" controls autoplay loop muted playsinline width="100%"></video>
+
+> **Side-by-Side Comparison:** Empirical 3D-printed Rig B ($n=5$) oscillating and locking under dry Coulomb friction (left) vs. the $400\text{ Hz}$ Velocity Verlet digital twin in Godot 4.5 (right).  
+> *(If your Markdown viewer does not render inline `<video>`, [open sim_to_real_preview.mp4 directly](docs/media/sim_to_real_preview.mp4).)*
 
 ![Digital Twin Simulation Benchmark](simulation_render.png)
 *Figure 1:* Digital twin in Godot 4.5: real-time vector decomposition, telemetry scope, and $400\text{ Hz}$ Velocity Verlet kinematic solver.
