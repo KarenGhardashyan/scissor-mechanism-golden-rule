@@ -2,6 +2,7 @@
 ### Experimental Multi-Stage Pantograph Kinematics, Coulomb Joint Dynamics, and 400 Hz Symplectic Simulation
 
 [![Live Demo](https://img.shields.io/badge/Live%20Simulation-WebAssembly%20400Hz-0071E3?style=flat-square&logo=googlechrome&logoColor=white)](https://karenghardashyan.github.io/scissor-mechanism-golden-rule/)
+[![YouTube Walkthrough](https://img.shields.io/badge/Video%20Walkthrough-4%20Min%20YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/1wlYCyv7dW8)
 [![Download Windows Binary](https://img.shields.io/badge/Standalone%20App-Windows%20x64%20(ZIP)-34C759?style=flat-square&logo=windows&logoColor=white)](build/ScissorPantograph_Windows_x64.zip)
 [![Godot Engine](https://img.shields.io/badge/Engine-Godot%204.5%20Custom%20Solver-478CBF?style=flat-square&logo=godotengine&logoColor=white)](https://godotengine.org)
 [![CAD](https://img.shields.io/badge/CAD-SolidWorks%20Parametric-D32F2F?style=flat-square)](cad/)
@@ -30,6 +31,7 @@
 <video src="docs/media/sim_to_real_preview.mp4" controls autoplay loop muted playsinline width="100%"></video>
 
 > **Side-by-Side Comparison:** Empirical 3D-printed Rig B ($n=5$) oscillating and locking under dry Coulomb friction (left) vs. the $400\text{ Hz}$ Velocity Verlet digital twin in Godot 4.5 (right).  
+> **Full 4-Minute Video Breakdown:** [▶ Watch the complete explanation & physical-to-simulation comparison on YouTube](https://youtu.be/1wlYCyv7dW8)  
 > *(If your Markdown viewer does not render inline `<video>`, [open sim_to_real_preview.mp4 directly](docs/media/sim_to_real_preview.mp4).)*
 
 ![Digital Twin Simulation Benchmark](simulation_render.png)
