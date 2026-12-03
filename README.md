@@ -2,7 +2,7 @@
 ### Experimental Multi-Stage Pantograph Kinematics, Coulomb Joint Dynamics, and 400 Hz Symplectic Simulation
 
 [![Live Demo](https://img.shields.io/badge/Live%20Simulation-WebAssembly%20400Hz-0071E3?style=flat-square&logo=googlechrome&logoColor=white)](https://karenghardashyan.github.io/scissor-mechanism-golden-rule/)
-[![DOI Zenodo](https://doi.org/10.5281/zenodo.24758704)]
+[![DOI Zenodo](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24758704-blue?style=flat-square)](https://doi.org/10.5281/zenodo.24758704)
 [![YouTube Walkthrough](https://img.shields.io/badge/Video%20Walkthrough-4%20Min%20YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/1wlYCyv7dW8)
 [![Download Windows Binary](https://img.shields.io/badge/Standalone%20App-Windows%20x64%20(ZIP)-34C759?style=flat-square&logo=windows&logoColor=white)](build/ScissorPantograph_Windows_x64.zip)
 [![Godot Engine](https://img.shields.io/badge/Engine-Godot%204.5%20Custom%20Solver-478CBF?style=flat-square&logo=godotengine&logoColor=white)](https://godotengine.org)
